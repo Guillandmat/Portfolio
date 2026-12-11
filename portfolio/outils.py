@@ -61,7 +61,15 @@ def slugifier(titre):
     # Indice : Pour retirer les accents :
     #              sans_accents = unicodedata.normalize("NFKD", titre).encode("ascii", "ignore").decode()
     #          Parcourez ensuite les caractères : c.isalnum() dit si c est une lettre ou un chiffre.
-    raise AFaire(1, "slugifier")
+    sans_accents = unicodedata.normalize("NFKD", titre).encode("ascii", "ignore").decode()
+    slug = ""
+    for c in sans_accents.lower():
+        if c.isalnum():
+            slug += c
+        elif not slug.endswith("-"):
+            slug += "-"
+    slug = slug.strip("-")
+    return slug or "sans-titre"
 
 
 def email_valide(email):
@@ -78,7 +86,12 @@ def email_valide(email):
     """
     # À FAIRE (étape 1)
     # Indice : email.count("@"), email.split("@"), partie.startswith("."), partie.endswith(".")
-    raise AFaire(1, "email_valide")
+    if " " in email or email.count("@") != :
+        return False
+    avant, apres = email.split("@")
+    if avant == "":
+        return False
+    return "." in apres and not apres.startswith(".") and not apres.endswith(".")
 
 
 def valider_contact(formulaire):
