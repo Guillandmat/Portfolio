@@ -17,9 +17,9 @@ import sqlite3
 from config import Config
 
 PROFIL = {
-    "nom": "Camille Martin",
-    "titre": "Étudiante ingénieure — développement logiciel",
-    "bio": "Je termine ma deuxième année d'école d'ingénieurs. J'aime les "
+    "nom": "Mathilde GUILLAND",
+    "titre": "Étudiante ingénieure Génie thermique, énergétique et environnement",
+    "bio": "Je réalise ma deuxième année d'école d'ingénieurs. J'aime les "
            "programmes simples qui rendent service, et je cherche un stage "
            "de quatre mois en développement Python à partir de juin.",
     "email": "camille.martin@exemple.fr",
