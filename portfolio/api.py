@@ -34,14 +34,17 @@ def projets():
     """La liste des projets (dict complets, technologies en liste), filtrée
     par ?techno=... comme la page /projets."""
     # À FAIRE (étape 6)
-    raise AFaire(6, "projets")
+    return jsonify(db.lister_projets(techno=request.args.get("techno")))
 
 
 @api.route("/projets/<slug>")
 def projet(slug):
     """Un projet ; inconnu → {"erreur": "projet introuvable"} avec le code 404."""
     # À FAIRE (étape 6)
-    raise AFaire(6, "projet")
+    le_projet = db.projet_par_slug(slug)
+    if le_projet is None:
+        return jsonify({"erreur": "projet introuvable"}), 404
+    return jsonify(le_projet)
 
 
 @api.route("/articles")
@@ -53,7 +56,16 @@ def articles():
     """
     # À FAIRE (étape 6)
     # Indice : url_for("pages.article", slug=..., _external=True) donne "http://.../blog/le-slug".
-    raise AFaire(6, "articles")
+    resultat = []
+    for a in db.lister_articles():
+        resultat.append({
+            "titre": a["titre"],
+            "slug": a["slug"],
+            "cree_le": a["cree_le"],
+            "resume": extraire_resume(a["contenu"]),
+            "url": url_for("pages.article", slug=a["slug"], _external=True),
+        })
+    return jsonify(resultat)
 
 
 @api.route("/cv")
@@ -61,4 +73,9 @@ def cv():
     """Le CV complet : {"profil": ..., "experiences": [...],
     "formations": [...], "competences": {...}}."""
     # À FAIRE (étape 6)
-    raise AFaire(6, "cv")
+    return jsonify({
+        "profil": db.lire_profil(),
+        "experiences": db.lister_experiences("pro"),
+        "formations": db.lister_experiences("formation"),
+        "competences": db.competences_par_categorie(),
+    })

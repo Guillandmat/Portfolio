@@ -75,6 +75,9 @@ def init_db():
     with current_app.open_resource("schema.sql") as fichier:
         connexion().executescript(fichier.read().decode("utf-8"))
 
+def lire_admin():
+    """Renvoie le compte administrateur, ou None s'il n'y en a pas."""
+    return connexion().execute("SELECT * FROM admin").fetchone()
 
 def creer_admin(identifiant, mot_de_passe):
     executer("DELETE FROM admin")
