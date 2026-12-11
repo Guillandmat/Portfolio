@@ -86,7 +86,7 @@ def email_valide(email):
     """
     # À FAIRE (étape 1)
     # Indice : email.count("@"), email.split("@"), partie.startswith("."), partie.endswith(".")
-    if " " in email or email.count("@") != :
+    if " " in email or email.count("@") != 1:
         return False
     avant, apres = email.split("@")
     if avant == "":
