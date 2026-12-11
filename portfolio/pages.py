@@ -113,4 +113,18 @@ def contact():
     # À FAIRE (étape 4)
     # Indice : Une réponse avec un code : return render_template(...), 400
     #          Le motif « POST → redirect → GET » évite qu'un F5 renvoie le formulaire une 2e fois.
-    raise AFaire(4, "contact")
+    if request.method == "POST":
+        if not request.form.get("site_web"):      # vide : ce n'est pas un robot
+            erreurs = valider_contact(request.form)
+            if erreurs:
+                return render_template("contact.html", erreurs=erreurs,
+                                       valeurs=request.form), 400
+            db.ajouter_message(
+                request.form.get("nom", "").strip(),
+                request.form.get("email", "").strip(),
+                request.form.get("sujet", "").strip(),
+                request.form.get("message", "").strip(),
+            )
+        flash("Merci, votre message a bien été envoyé.", "succes")
+        return redirect(url_for("pages.contact"))
+    return render_template("contact.html", erreurs={}, valeurs={})
