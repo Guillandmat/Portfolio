@@ -114,7 +114,20 @@ def valider_contact(formulaire):
     """
     # À FAIRE (étape 1)
     # Indice : valeur = formulaire.get("nom", "").strip()  puis un if par règle.
-    raise AFaire(1, "valider_contact")
+    erreurs = {}
+    nom = formulaire.get("nom", "").strip()
+    email = formulaire.get("email", "").strip()
+    sujet = formulaire.get("sujet", "").strip()
+    message = formulaire.get("message", "").strip()
+    if len(nom) < 2 or len(nom) > 100:
+        erreurs["nom"] = "Indiquez votre nom (2 à 100 caractères)."
+    if not email_valide(email):
+        erreurs["email"] = "Adresse électronique invalide."
+    if len(sujet) > 150:
+        erreurs["sujet"] = "Le sujet ne doit pas dépasser 150 caractères."
+    if len(message) < 10 or len(message) > 2000:
+        erreurs["message"] = "Le message doit faire entre 10 et 2000 caractères."
+    return erreurs
 
 
 def formater_periode(debut, fin):
@@ -131,7 +144,13 @@ def formater_periode(debut, fin):
     # À FAIRE (étape 1)
     # Indice : "2023-09".split("-") donne ["2023", "09"] ; int("09") vaut 9 ; MOIS[8] est "sept.".
     #          Écrivez une petite fonction locale qui formate UNE date, et appelez-la deux fois.
-    raise AFaire(1, "formater_periode")
+    def formater(date):
+        annee, mois = date.split("-")
+        return f"{MOIS[int(mois) - 1]} {annee}"
+
+    if fin is None:
+        return f"{formater(debut)} – aujourd'hui"
+    return f"{formater(debut)} – {formater(fin)}"
 
 
 def duree(debut, fin, aujourdhui):
@@ -151,7 +170,20 @@ def duree(debut, fin, aujourdhui):
     # À FAIRE (étape 1)
     # Indice : Comptez tout en mois : (annee_fin - annee_debut) * 12 + (mois_fin - mois_debut) + 1,
     #          puis // 12 et % 12. Attention au singulier « an » et à « mois » (invariable).
-    raise AFaire(1, "duree")
+    if fin is None:
+        fin = aujourdhui
+    annee_debut, mois_debut = debut.split("-")
+    annee_fin, mois_fin = fin.split("-")
+    total = (int(annee_fin) - int(annee_debut)) * 12 + int(mois_fin) - int(mois_debut) + 1
+    ans, mois = total // 12, total % 12
+    morceaux = []
+    if ans == 1:
+        morceaux.append("1 an")
+    elif ans > 1:
+        morceaux.append(f"{ans} ans")
+    if mois > 0:
+        morceaux.append(f"{mois} mois")
+    return " ".join(morceaux)
 
 
 def decouper_paragraphes(texte):
@@ -166,7 +198,15 @@ def decouper_paragraphes(texte):
     # À FAIRE (étape 1)
     # Indice : Une ligne vide est une ligne dont line.strip() == "". Accumulez les lignes du
     #          paragraphe courant dans une liste ; à chaque ligne vide, fermez le paragraphe.
-    raise AFaire(1, "decouper_paragraphes")
+    paragraphes = []
+    courant = []
+    for ligne in texte.splitlines() + [""]:
+        if ligne.strip():
+            courant.append(ligne.strip())
+        elif courant:
+            paragraphes.append(" ".join(courant))
+            courant = []
+    return paragraphes
 
 
 def extraire_resume(texte, longueur=160):
@@ -185,7 +225,16 @@ def extraire_resume(texte, longueur=160):
     # À FAIRE (étape 1)
     # Indice : " ".join(texte.split()) normalise les espaces. Ajoutez ensuite les mots un à un
     #          tant que la longueur reste <= longueur.
-    raise AFaire(1, "extraire_resume")
+    propre = " ".join(texte.split())
+    if len(propre) <= longueur:
+        return propre
+    resume = ""
+    for mot in propre.split():
+        essai = f"{resume} {mot}".strip()
+        if len(essai) > longueur:
+            break
+        resume = essai
+    return resume + "…"
 
 
 def paginer(nb_elements, page, par_page):
@@ -204,4 +253,12 @@ def paginer(nb_elements, page, par_page):
     # À FAIRE (étape 1)
     # Indice : nb_pages = math.ceil(nb_elements / par_page), mais jamais moins de 1.
     #          min() et max() ramènent la page dans l'intervalle.
-    raise AFaire(1, "paginer")
+    nb_pages = max(1, math.ceil(nb_elements / par_page))
+    page = min(max(page, 1), nb_pages)
+    return {
+        "page": page,
+        "nb_pages": nb_pages,
+        "decalage": (page - 1) * par_page,
+        "precedente": page - 1 if page > 1 else None,
+        "suivante": page + 1 if page < nb_pages else None,
+    }
