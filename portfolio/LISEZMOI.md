@@ -26,3 +26,4 @@ Objectif : **88 passed**. Les fonctions à écrire contiennent
 Ne modifiez pas `tests/`, `a_faire.py` ni `app.py`. Le dossier `instance/`
 (base de données, clé secrète) ne doit jamais être publié : il est exclu
 par `.gitignore`.
+Test envoi
