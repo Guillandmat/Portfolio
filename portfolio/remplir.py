@@ -20,8 +20,8 @@ PROFIL = {
     "nom": "Mathilde GUILLAND",
     "titre": "Étudiante ingénieure Génie thermique, énergétique et environnement",
     "bio": "Je réalise ma deuxième année d'école d'ingénieurs à l'Insa de Strasbourg. Je réalise cette formation en alternance dans l'entreprise NERCO "
-           "programmes simples qui rendent service, et je cherche un stage "
-           "de quatre mois en développement Python à partir de juin.",
+           "Je suis à la recherche d'un stage"
+           "de trois mois dans un bureau d'études thermique et fluide.",
     "email": "mathilde.guilland@insa-strasbourg.fr",
     "ville": "Strasbourg",
     "github": "https://github.com/exemple",
