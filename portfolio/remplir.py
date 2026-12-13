@@ -30,22 +30,24 @@ PROFIL = {
 
 # (categorie, titre, organisation, lieu, debut, fin, description)
 EXPERIENCES = [
-    ("pro", "Stage d'été — assistante informatique", "Mairie de Sélestat",
-     "Sélestat", "2025-07", "2025-08",
-     "Inventaire du parc informatique, script Python de suivi des prêts de matériel."),
-    ("pro", "Animatrice de colonie de vacances", "Ligue de l'enseignement",
-     "Vosges", "2024-07", "2024-08", "Encadrement d'enfants de 8 à 12 ans."),
-    ("formation", "Cycle ingénieur", "INSA Strasbourg", "Strasbourg",
-     "2024-09", None, "Cours de programmation Python, C et C++."),
-    ("formation", "Baccalauréat général", "Lycée Kléber", "Strasbourg",
-     "2021-09", "2024-06", "Spécialités mathématiques et NSI, mention bien."),
+    ("pro", "Alternance Chargé d'Etude Thermique - Bureau d'étude thermique et fluide", "NERCO", "Lyon(69)",
+     "2025-06", "2029-07", "Réalisation d'études thermiques et environnementales"),
+    ("pro", "Stage 2 mois — Cabinet d'architecture et d'ingénierie du bâtiment", "CHABANNE Ingénierie",
+     "Lyon", "2025-05", "2025-07",
+     "Dimensionnement CVC (Chauffage, Ventilation, Climatisation) et réalisation d'études thermiques"),
+    ("formation", "Ecole d'ingénieur", "INSA Strasbourg", "Strasbourg(67)",
+     "2026-09", "2029-07", "Parcours Génie Thermique, Energétique et Environnement en alternance"),
+    ("formation", "BUT Génie Civil", "IUT LYON 1", "Lyon(69)",
+     "2023-09", "2026-07", "Spécialité Réhabilitation et Amélioration des Performances Energétiques"),
+    ("formation", "Baccalauréat général", "Lycée Lamartine", "Belley (01)",
+     "2020-09", "2023-07", "Spécialités mathématiques et physique-chimie, mention bien."),
 ]
 
 # (nom, categorie, niveau de 1 à 5)
 COMPETENCES = [
-    ("Python", "Langages", 4), ("C", "Langages", 3), ("SQL", "Langages", 2),
-    ("Git", "Outils", 3), ("Flask", "Outils", 3), ("Linux", "Outils", 2),
-    ("Anglais", "Langues", 4), ("Allemand", "Langues", 2),
+    ("Pléiades", "Outils", 4), ("Pack Office", "Langages", 4), ("Autocad", "Outils", 3),
+    ("Climawin", "Outils", 3), ("Git Hub", "Outils", 2), ("Python", "Outils", 2),
+    ("Anglais", "Langues", 2), ("Allemand", "Langues", 1),
 ]
 
 # (titre, slug, resume, description, technologies, lien_code, lien_demo, date)
