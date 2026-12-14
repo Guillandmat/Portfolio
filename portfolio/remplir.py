@@ -79,14 +79,14 @@ PROJETS = [
 # (titre, slug, contenu, publie, cree_le)
 ARTICLES = [
     ("Pourquoi un portfolio ?", "pourquoi-un-portfolio",
-     "Un CV tient sur une page. Un portfolio montre ce que l'on sait faire.\n\n"
-     "Dans cet article, j'explique comment j'ai conçu ce site, et pourquoi "
+     "Un CV est une vision rapide de mon profil et de mes compétences. Un portfolio permet de montrer concrétement mes compétences et je peux le faire à mon image.\n\n"
+     "Dans cet article je vous explique les raisons pour lesquelles j'ai souhaité créer un portfolio "
      "j'ai choisi d'écrire moi-même le serveur plutôt que d'utiliser un "
      "générateur de site tout prêt.", 1, "2026-10-20 18:30"),
-    ("Ce que j'ai appris sur SQL", "appris-sur-sql",
-     "SELECT, INSERT, UPDATE, DELETE : quatre mots suffisent pour commencer.\n\n"
-     "Le plus important : ne jamais coller une valeur dans une requête, "
-     "toujours utiliser des paramètres.", 1, "2026-10-27 09:15"),
+    ("Alternance - Chargé d'étude Thermique", "Compétences",
+     "Au cours de mon année d'alternance j'ai développé de nombreuses compétences techniques et professionnelles\n\n"
+     "Compétences techniques : utilisation de logiciels de dimensionnements "
+     "Compétences professionnelles : Travail d'équipe avec les autres collaborateurs ", 1, "2026-12-12 09:15"),
     ("Brouillon : mon stage", "brouillon-stage",
      "Article pas encore terminé.", 0, "2026-11-02 10:00"),
 ]
