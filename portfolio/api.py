@@ -63,8 +63,7 @@ def articles():
             "slug": a["slug"],
             "cree_le": a["cree_le"],
             "resume": extraire_resume(a["contenu"]),
-            "url": url_for("pages.article", slug=a["slug"], _external=True),
-        })
+            "url": url_for("pages.article", slug=a["slug"], _external=True),})
     return jsonify(resultat)
 
 
@@ -77,5 +76,4 @@ def cv():
         "profil": db.lire_profil(),
         "experiences": db.lister_experiences("pro"),
         "formations": db.lister_experiences("formation"),
-        "competences": db.competences_par_categorie(),
-    })
+        "competences": db.competences_par_categorie(),})

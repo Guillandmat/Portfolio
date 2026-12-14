@@ -1,12 +1,12 @@
 /* Feuille de style du portfolio. Fournie : le projet porte sur le serveur,
    pas sur l'apparence. Vous pouvez la modifier (couleurs ci-dessous). */
 :root {
-  --accent: #b5162b;
+  --accent: #16b58d;
   --accent-clair: #fbe9eb;
   --texte: #1f2328;
   --gris: #646b73;
   --fond: #ffffff;
-  --fond-doux: #f5f6f8;
+  --fond-doux: #d3ebeb;
   --bord: #dde1e6;
 }
 

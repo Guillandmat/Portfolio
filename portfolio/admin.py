@@ -110,8 +110,7 @@ def tableau():
         "admin/tableau.html",
         nb_publies=nb_publies,
         nb_brouillons=db.compter_articles(publies_seulement=False) - nb_publies,
-        nb_non_lus=db.compter_messages_non_lus(),
-    )
+        nb_non_lus=db.compter_messages_non_lus(),)
 
 
 @admin.route("/articles")
@@ -136,8 +135,7 @@ def lire_formulaire_article(formulaire):
     valeurs = {
         "titre": formulaire.get("titre", "").strip(),
         "contenu": formulaire.get("contenu", "").strip(),
-        "publie": "publie" in formulaire,
-    }
+        "publie": "publie" in formulaire,}
     erreurs = {}
     if not valeurs["titre"]:
         erreurs["titre"] = "Le titre est obligatoire."

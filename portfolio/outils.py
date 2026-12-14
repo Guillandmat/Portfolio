@@ -175,12 +175,12 @@ def duree(debut, fin, aujourdhui):
     annee_debut, mois_debut = debut.split("-")
     annee_fin, mois_fin = fin.split("-")
     total = (int(annee_fin) - int(annee_debut)) * 12 + int(mois_fin) - int(mois_debut) + 1
-    ans, mois = total // 12, total % 12
+    an, mois = total // 12, total % 12
     morceaux = []
-    if ans == 1:
+    if an == 1:
         morceaux.append("1 an")
-    elif ans > 1:
-        morceaux.append(f"{ans} ans")
+    elif an > 1:
+        morceaux.append(f"{an} ans")
     if mois > 0:
         morceaux.append(f"{mois} mois")
     return " ".join(morceaux)
@@ -260,5 +260,4 @@ def paginer(nb_elements, page, par_page):
         "nb_pages": nb_pages,
         "decalage": (page - 1) * par_page,
         "precedente": page - 1 if page > 1 else None,
-        "suivante": page + 1 if page < nb_pages else None,
-    }
+        "suivante": page + 1 if page < nb_pages else None,}

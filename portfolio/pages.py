@@ -22,8 +22,7 @@ def accueil():
     return render_template(
         "accueil.html",
         projets=db.lister_projets(limite=3),
-        articles=db.lister_articles(limite=3),
-    )
+        articles=db.lister_articles(limite=3),)
 
 
 @pages.route("/cv")
@@ -36,8 +35,7 @@ def cv():
         "cv.html",
         experiences=db.lister_experiences("pro"),
         formations=db.lister_experiences("formation"),
-        competences=db.competences_par_categorie(),
-    )
+        competences=db.competences_par_categorie(),)
 
 
 @pages.route("/projets")
@@ -52,8 +50,7 @@ def projets():
         "projets.html",
         projets=db.lister_projets(techno=techno),
         technologies=db.toutes_technologies(),
-        techno=techno,
-    )
+        techno=techno,)
 
 
 @pages.route("/projets/<slug>")
@@ -76,11 +73,14 @@ def blog():
     # À FAIRE (étape 3)
     # Indice : request.args.get("page", 1, type=int) convertit en entier, et renvoie 1 en cas d'échec.
     #          Ordre : compter_articles() → paginer(...) → lister_articles(limite=..., decalage=...).
+    q = request.args.get("q", "").strip()
     page = request.args.get("page", 1, type=int)
     par_page = current_app.config["ARTICLES_PAR_PAGE"]
-    pagination = paginer(db.compter_articles(), page, par_page)
-    les_articles = db.lister_articles(limite=par_page, decalage=pagination["decalage"])
-    return render_template("blog.html", articles=les_articles, pagination=pagination)
+    pagination = paginer(db.compter_articles(recherche=q), page, par_page)
+    les_articles = db.lister_articles(limite=par_page, decalage=pagination["decalage"],
+                                      recherche=q)
+    return render_template("blog.html", articles=les_articles,
+                           pagination=pagination, q=q)
 
 
 @pages.route("/blog/<slug>")
@@ -114,7 +114,7 @@ def contact():
     # Indice : Une réponse avec un code : return render_template(...), 400
     #          Le motif « POST → redirect → GET » évite qu'un F5 renvoie le formulaire une 2e fois.
     if request.method == "POST":
-        if not request.form.get("site_web"):      # vide : ce n'est pas un robot
+        if not request.form.get("site_web"):
             erreurs = valider_contact(request.form)
             if erreurs:
                 return render_template("contact.html", erreurs=erreurs,

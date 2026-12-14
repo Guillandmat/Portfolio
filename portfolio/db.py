@@ -200,31 +200,33 @@ def toutes_technologies():
 # --------------------------------------------------------------------------
 # Articles du blog
 # --------------------------------------------------------------------------
-def compter_articles(publies_seulement=True):
-    """Nombre d'articles (seulement les publiés, ou tous)."""
-    # À FAIRE (étape 2)
-    # Indice : « SELECT COUNT(*) AS n FROM articles » renvoie une ligne ; ajoutez « WHERE publie = 1 » si besoin.
+def compter_articles(publies_seulement=True, recherche=None):
+    conditions, parametres = [], []
+    if publies_seulement:
+        conditions.append("publie = 1")
+    if recherche:
+        conditions.append("(titre LIKE ? OR contenu LIKE ?)")
+        parametres += [f"%{recherche}%", f"%{recherche}%"]
     sql = "SELECT COUNT(*) AS n FROM articles"
+    if conditions:
+        sql += " WHERE " + " AND ".join(conditions)
+    return requete(sql, parametres, une=True)["n"]
+
+
+def lister_articles(publies_seulement=True, limite=None, decalage=0, recherche=None):
+    conditions, parametres = [], []
     if publies_seulement:
-        sql += " WHERE publie = 1"
-    return requete(sql, une=True)["n"]
-
-
-def lister_articles(publies_seulement=True, limite=None, decalage=0):
-    """Les articles, du plus récent au plus ancien (cree_le décroissant,
-    puis id décroissant). Avec `limite`, au plus `limite` articles à partir
-    du rang `decalage` (pour la pagination)."""
-    # À FAIRE (étape 2)
-    # Indice : SQL : « ... ORDER BY ... LIMIT ? OFFSET ? ». Construisez la requête morceau par morceau,
-    #          comme dans compter_articles, et la liste des paramètres en parallèle.
+        conditions.append("publie = 1")
+    if recherche:
+        conditions.append("(titre LIKE ? OR contenu LIKE ?)")
+        parametres += [f"%{recherche}%", f"%{recherche}%"]
     sql = "SELECT * FROM articles"
-    parametres = []
-    if publies_seulement:
-        sql += " WHERE publie = 1"
+    if conditions:
+        sql += " WHERE " + " AND ".join(conditions)
     sql += " ORDER BY cree_le DESC, id DESC"
     if limite is not None:
         sql += " LIMIT ? OFFSET ?"
-        parametres = [limite, decalage]
+        parametres += [limite, decalage]
     return requete(sql, parametres)
 
 
