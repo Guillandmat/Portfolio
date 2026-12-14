@@ -52,43 +52,34 @@ COMPETENCES = [
 
 # (titre, slug, resume, description, technologies, lien_code, lien_demo, date)
 PROJETS = [
-    ("Mon portfolio", "mon-portfolio",
-     "Ce site : un portfolio écrit en Python avec Flask et SQLite.",
-     "Le site que vous lisez. Le serveur est écrit en Python avec Flask ; "
-     "les données sont rangées dans une base SQLite.\n\n"
-     "Il comporte un blog, un formulaire de contact, un espace "
-     "d'administration protégé par mot de passe et une API JSON.",
-     "Python, Flask, SQLite, HTML", "https://github.com/exemple/portfolio", None, "2026-12"),
-    ("Gestion d'une bibliothèque", "gestion-bibliotheque",
-     "Un programme en console pour gérer les prêts de livres d'une association.",
-     "Les livres et les adhérents sont enregistrés dans des fichiers CSV.\n\n"
-     "Le programme signale les retards et produit des statistiques.",
-     "Python, CSV", None, None, "2026-03"),
-    ("Analyse des ventes d'une boulangerie", "ventes-boulangerie",
-     "Tableaux et graphiques des ventes sur un an, avec Pandas et Matplotlib.",
-     "Projet du module Python : nettoyage des données, ventes par jour de la "
-     "semaine et par saison, prévision simple.",
-     "Python, Pandas, Matplotlib", None, None, "2026-05"),
-    ("Jeu du serpent", "jeu-serpent",
-     "Le moteur d'un jeu du serpent en C, avec une interface graphique raylib.",
-     "Projet du module C : grille allouée dynamiquement, scores sauvegardés "
-     "dans un fichier.",
-     "C, raylib", None, None, "2025-12"),
+    ("Analyse de Cycle de Vie", "étude-carbone",
+     "Etude carbone pour un projet de bâtiment neuf selon la RE2020",
+     "Pour ce projet, j'ai du respecter le seuil 2025 de la réglementation environnementale 2020.\n\n"
+     "A partir des données de l'économiste de la construction, j'ai pu définir le poids carbone du bâtiment.\n\n"
+     "Cela représente le carbone créer durant la construction du bâtiment jusqu'à sa démolition",
+     "Pléiades, Vizcab, DPGF, INIES", None, None, "2026-12"),
+    ("Etude thermique", "etude-thermique",
+     "Réalisation d'un étude thermique pour un bâtiment de logements collectifs",
+     "Il a fallu que je dessine l'ensemble du bâtiment, pour représenter toutes les parois le composant.\n\n"
+     "Pour déterminer les besoins de chauffage, j'ai calculé les déperditions thermiques",
+     "Pléiades, Autocad", None, None, "2026-03"),
+    ("Diagnostique des Performances Energétiques (DPE)", "diagnostique-énergétique",
+     "Etude d'un bâtiment pour définir les postes de rénovations prioritaires pour un bon DPE",
+     "Caractèristiques à renseigner : mode de chauffage, émetteurs, compositions des parois, type de menusieries "
+     "Un rapport d'étude est fourni au client.",
+     "Pléiades, Word", None, None, "2026-05"),
 ]
 
 # (titre, slug, contenu, publie, cree_le)
 ARTICLES = [
     ("Pourquoi un portfolio ?", "pourquoi-un-portfolio",
      "Un CV est une vision rapide de mon profil et de mes compétences. Un portfolio permet de montrer concrétement mes compétences et je peux le faire à mon image.\n\n"
-     "Dans cet article je vous explique les raisons pour lesquelles j'ai souhaité créer un portfolio "
-     "j'ai choisi d'écrire moi-même le serveur plutôt que d'utiliser un "
-     "générateur de site tout prêt.", 1, "2026-10-20 18:30"),
-    ("Alternance - Chargé d'étude Thermique", "Compétences",
+     "Vous retrouverez dans mon portfolio différentes expériences que j'ai mené ainsi que les principales missions que j'ai pu effectuée aux travers de mes stages et de mon alternance. ",
+     1, "2026-10-20 18:30"),
+    ("Alternance - Chargé d'étude Thermique", "alternance-chargé-d'étude-thermique",
      "Au cours de mon année d'alternance j'ai développé de nombreuses compétences techniques et professionnelles\n\n"
-     "Compétences techniques : utilisation de logiciels de dimensionnements "
+     "Compétences techniques : utilisation de logiciels de dimensionnements \n\n"
      "Compétences professionnelles : Travail d'équipe avec les autres collaborateurs ", 1, "2026-12-12 09:15"),
-    ("Brouillon : mon stage", "brouillon-stage",
-     "Article pas encore terminé.", 0, "2026-11-02 10:00"),
 ]
 
 
